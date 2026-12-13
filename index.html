@@ -119,10 +119,16 @@
         .price-up { color: #d32f2f; font-weight: bold; }
         .price-down { color: #1976d2; font-weight: bold; }
 
-        .price-table tr:nth-child(even) td { background: #fafbfc; }
+        .price-table tr:nth-child(even) td { background: #fff; }
+
+        /* 참고 시세표 스타일: 점선 외곽선 + 카테고리 밴드 + 가격 옆 소형 증감 */
+        .price-table { border: 2px dashed #2e7d32; }
+        .price-table .price-cat-row th { background: #1e3a5f; color: #fff; text-align: center; font-weight: bold; padding: 9px 4px; border: 1px solid #1e3a5f; letter-spacing: 1px; font-size: 0.95rem; }
+        .price-table span.price-diff { font-size: 0.72rem; margin-left: 4px; }
         .price-archive-btn { margin: 5px 0 15px; background: #1e3a5f; font-size: 0.9rem; padding: 12px; width: 100%; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
         .price-archive-btn:hover { background: #16304f; }
         .price-old-notice { background: #fff8e1; border: 1px solid #ffe08a; color: #8a6d00; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.85rem; font-weight: bold; text-align: center; }
+        .price-range-note { font-size: 0.8rem; color: #5b6b7d; margin: -8px 0 12px; }
 
         /* 방문자 수 */
         .visitor-bar { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e3e6ea; font-size: 0.8rem; color: #888; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
@@ -211,6 +217,12 @@
         @media (max-width: 520px) {
             .price-table th, .price-table td { padding: 5px 3px; font-size: 0.8rem; }
             .price-table td.price-diff { font-size: 0.68rem; }
+        }
+
+        /* 모바일: 시세표 5열이 눌리지 않도록 표를 가로로 스크롤 */
+        @media (max-width: 480px) {
+            .result .price-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+            .result .price-table td.price-name { min-width: 110px; }
         }
 
         /* 키보드 포커스 표시 */
@@ -493,7 +505,7 @@
     // ★ 맨 위에 있는 주가 "최신 시세", 나머지는 자동으로 "지난 시세"로 이동
     // 형식: "아이템 이름": [삽니다(최소가), 팝니다(최대가)]   ※ 이름은 위 목록과 똑같이
     const priceHistory = [
-        { date: "12/13", prices: {
+        { date: "2026-12-13", prices: {
             "용왕의 반지(짝)":   [50, 65],
             "용왕의 투구":       [40, 50],
             "심판의낫":          [1400, 1500],
@@ -539,7 +551,7 @@
             "어금니 세트":       [450, 500],
             "유성지의 보패":      [85, 90]
         }},
-        { date: "10/25", prices: {
+        { date: "2026-10-25", prices: {
             "용왕의 반지(짝)":  [55, 60],
             "용왕의 투구":      [40, 45],
             "심판의낫":         [830, 890],
@@ -561,7 +573,7 @@
             "대마령봉":         [0.5, 1],
             "환두대도":         [2, 3]
         }},
-        { date: "10/13", prices: {
+        { date: "2026-10-13", prices: {
             "용왕의 반지(짝)":  [55, 65],
             "용왕의 투구":      [40, 50],
             "심판의낫":         [700, 750],
@@ -583,7 +595,7 @@
             "대마령봉":         [0.3, 0.5],
             "환두대도":         [1, 4]
         }},
-        { date: "10/6", prices: {
+        { date: "2026-10-06", prices: {
             "용왕의 반지(짝)":  [60, 65],
             "용왕의 투구":      [40, 50],
             "심판의낫":         [750, 800],
@@ -605,7 +617,7 @@
             "대마령봉":         [0.3, 0.5],
             "환두대도":         [1, 4]
         }},
-        { date: "9/27", prices: {
+        { date: "2026-09-27", prices: {
             "용왕의 반지(짝)":  [70, 80],
             "용왕의 투구":      [40, 50],
             "심판의낫":         [740, 800],
@@ -657,27 +669,49 @@
             currentPriceCat === "전체" || item.cat === currentPriceCat
         );
 
-        filteredItems.forEach(item => {
-            const p = week.prices[item.name];
-            if (!p) return;
+        // 가격 비교용 숫자 변환 ("₩12,000", "12만원" 같은 문자열도 안전하게 처리)
+        const toNum = (v) => {
+            if (typeof v === "number") return v;
+            const n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+            return isNaN(n) ? -1 : n;   // 가격 없는 항목은 맨 뒤로
+        };
 
-            const before = prevWeek ? prevWeek.prices[item.name] : null;
-            const img = item.img ? `<img src="${item.img}" alt="" class="price-icon">` : "";
-            const short = item.short ? `<span class="price-short">${item.short}</span>` : "";
-            const name = item.id
-                ? `<a href="https://oldbaramtools.com/item/${item.id}" target="_blank" rel="noopener" class="price-link" title="옛바도구에서 보기">${item.name}</a>`
-                : item.name;
+        // 이번 주에 가격이 있는 아이템만 모아 팝니다 최대가 기준 내림차순 정렬
+        const pool = filteredItems.filter(item => week.prices[item.name]);
+        pool.sort((a, b) => {
+            const d = toNum(week.prices[b.name][1]) - toNum(week.prices[a.name][1]);
+            return d !== 0 ? d : toNum(week.prices[b.name][0]) - toNum(week.prices[a.name][0]);
+        });
 
-            const buyDiff = before ? priceDiff(p[0], before[0]) : "";
-            const sellDiff = before ? priceDiff(p[1], before[1]) : "";
+        // 참고 이미지처럼 카테고리 묶음 밴드 + 각 묶음 안에서 내림차순
+        const groups = (currentPriceCat === "전체")
+            ? priceCategories.filter(cat => cat !== "전체")
+            : [currentPriceCat];
 
-            rows += `<tr>
-                <td class="price-name">${img}${name}${short}</td>
-                <td class="price-num buy-color">${p[0]}</td>
-                <td class="price-diff">${buyDiff}</td>
-                <td class="price-num sell-color">${p[1]}</td>
-                <td class="price-diff">${sellDiff}</td>
-            </tr>`;
+        groups.forEach(cat => {
+            const items = pool.filter(item => (item.cat || "기타") === cat);
+            if (!items.length) return;
+
+            rows += `<tr class="price-cat-row"><th colspan="3">${cat}</th></tr>`;
+
+            items.forEach(item => {
+                const p = week.prices[item.name];
+                const before = prevWeek ? prevWeek.prices[item.name] : null;
+                const img = item.img ? `<img src="${item.img}" alt="" class="price-icon">` : "";
+                const short = item.short ? `<span class="price-short">${item.short}</span>` : "";
+                const name = item.id
+                    ? `<a href="https://oldbaramtools.com/item/${item.id}" target="_blank" rel="noopener" class="price-link" title="옛바도구에서 보기">${item.name}</a>`
+                    : item.name;
+
+                const buyDiff = before ? priceDiff(p[0], before[0]) : "";
+                const sellDiff = before ? priceDiff(p[1], before[1]) : "";
+
+                rows += `<tr>
+                    <td class="price-name">${img}${name}${short}</td>
+                    <td class="price-num buy-color">${p[0]}<span class="price-diff">${buyDiff}</span></td>
+                    <td class="price-num sell-color">${p[1]}<span class="price-diff">${sellDiff}</span></td>
+                </tr>`;
+            });
         });
 
         const isLatest = weekIndex === 0;
@@ -696,13 +730,14 @@
             <div class="price-warning">⚠️ 실제 시세와 다를 수 있으니 거래 시 항상 주의 바랍니다.</div>
             ${oldNotice}
             <h3>[주간 시세] ${week.date} 기준 (${currentPriceCat})</h3>
+            <p class="price-range-note">▲▼ 변동 기준: ${prevWeek ? prevWeek.date + " 대비" : "이전 데이터 없음"}</p>
             ${catTabsHtml}
             <table class="stat-table price-table">
                 <thead>
                     <tr>
                         <th>아이템</th>
-                        <th colspan="2">삽니다<br><small>(최소가)</small></th>
-                        <th colspan="2">팝니다<br><small>(최대가)</small></th>
+                        <th>삽니다<br><small>(최소가)</small></th>
+                        <th>팝니다<br><small>(최대가)</small></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -715,7 +750,8 @@
                 ※ 단위: ${priceUnit}<br>
                 ※ 옛날바람 디스코드 삽니다/팝니다 채널 기준으로 정리한 <strong>참고용 시세</strong>입니다.<br>
                 ※ 반지류에서 짝은 1개, 쌍은 2개를 뜻합니다.<br>
-                ※ ▲▼ 표시는 전주 대비 변동입니다.<br>
+                ※ ▲▼ 표시는 위 [변동 기준]일 대비 변동입니다.<br>
+                ※ 가격은 팝니다 최대가 기준 내림차순 정렬입니다.<br>
                 ※ 파란 밑줄 아이템 이름을 누르면 옛바도구 상세 페이지가 새 창으로 열립니다.<br>
                 ※ 매주 갱신 예정
             </div>
@@ -1875,7 +1911,8 @@
       if (!card.querySelector('.menu-sub')) {
         var sub = document.createElement('span');
         sub.className = 'menu-sub';
-        sub.textContent = countItems(nav) + '개 항목';
+        var nCount = countItems(nav);
+        sub.textContent = nCount > 0 ? nCount + '개 항목' : '바로 보기';
         card.appendChild(sub);
       }
       if (!card.querySelector('.fav-btn')) {
@@ -2069,6 +2106,11 @@
   var wBtn = document.getElementById('toggle-widget-btn');
   if (wBtn) wBtn.setAttribute('aria-expanded', 'true');
 
+  /* 모바일·중간 화면에서는 시계/도움말 위젯을 접어 본문(카드)을 먼저 보이게 함 */
+  if (window.matchMedia && window.matchMedia('(max-width: 1130px)').matches && typeof isWidgetOpen !== 'undefined' && isWidgetOpen) {
+    toggleWidgets();
+  }
+
   renderChips();
   var start = currentHash();
   if (start && pathMap.has(start)) {
@@ -2081,5 +2123,6 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920" integrity="sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
