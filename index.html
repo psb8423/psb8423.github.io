@@ -95,30 +95,35 @@
         .hp-text { color: #d32f2f; font-weight: bold; }
         .mp-text { color: #007bff; font-weight: bold; }
 
-        /* 주간 시세 표 */
-      /* 주간 시세 표 스타일 (정렬 개선) */
-.price-warning { background: #fdecea; border: 1px solid #f5c2c0; color: #b71c1c; font-weight: bold; padding: 10px 12px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-size: 0.9rem; word-break: keep-all; }
-.price-table { font-size: 0.88rem; width: 100%; border-collapse: collapse; }
-.price-table th { background-color: #f1f3f5; color: #333; font-weight: bold; padding: 8px 4px; border: 1px solid #ddd; }
-.price-table td { padding: 8px 4px; border: 1px solid #ddd; vertical-align: middle; }
-.price-table td.price-name { text-align: left; padding-left: 8px; font-weight: bold; color: #333; }
-.price-table .price-icon { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; margin-right: 4px; }
-.price-table .price-link { color: #0056b3; text-decoration: underline; }
-.price-table .price-link:hover { color: #003d80; }
-.price-table .price-short { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 8px; background: #e7f1ff; color: #0056b3; font-size: 0.7rem; font-weight: bold; }
+        /* 주간 시세 분류 탭 및 표 스타일 */
+        .price-cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .price-cat-btn { flex: 1 1 auto; min-width: 72px; padding: 8px 10px; font-size: 0.82rem; border-radius: 8px; background: #e9ecef; color: #333; border: 1px solid #ced4da; cursor: pointer; font-weight: bold; width: auto; }
+        .price-cat-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+        .price-cat-btn:hover { filter: brightness(0.96); }
 
-/* 오른쪽 정렬 및 컬럼 분리 */
-.price-table td.price-num { text-align: right; font-weight: bold; white-space: nowrap; padding-right: 2px; }
-.price-table td.price-diff { text-align: right; font-size: 0.72rem; white-space: nowrap; padding-left: 0; padding-right: 6px; min-width: 32px; }
-.price-table td.buy-color { color: #007bff; }
-.price-table td.sell-color { color: #d32f2f; }
-.price-up { color: #d32f2f; font-weight: bold; }
-.price-down { color: #1976d2; font-weight: bold; }
+        .price-warning { background: #fdecea; border: 1px solid #f5c2c0; color: #b71c1c; font-weight: bold; padding: 10px 12px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-size: 0.9rem; word-break: keep-all; }
+        .price-table { font-size: 0.88rem; width: 100%; border-collapse: collapse; }
+        .price-table th { background-color: #f1f3f5; color: #333; font-weight: bold; padding: 8px 4px; border: 1px solid #ddd; }
+        .price-table td { padding: 8px 4px; border: 1px solid #ddd; vertical-align: middle; }
+        .price-table td.price-name { text-align: left; padding-left: 8px; font-weight: bold; color: #333; }
+        .price-table .price-icon { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; margin-right: 4px; }
+        .price-table .price-link { color: #0056b3; text-decoration: underline; }
+        .price-table .price-link:hover { color: #003d80; }
+        .price-table .price-short { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 8px; background: #e7f1ff; color: #0056b3; font-size: 0.7rem; font-weight: bold; }
 
-.price-table tr:nth-child(even) td { background: #fafbfc; }
-.price-archive-btn { margin: 5px 0 15px; background: #1e3a5f; font-size: 0.9rem; padding: 12px; width: 100%; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
-.price-archive-btn:hover { background: #16304f; }
-.price-old-notice { background: #fff8e1; border: 1px solid #ffe08a; color: #8a6d00; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.85rem; font-weight: bold; text-align: center; }
+        /* 오른쪽 정렬 및 컬럼 분리 */
+        .price-table td.price-num { text-align: right; font-weight: bold; white-space: nowrap; padding-right: 2px; }
+        .price-table td.price-diff { text-align: right; font-size: 0.72rem; white-space: nowrap; padding-left: 0; padding-right: 6px; min-width: 32px; }
+        .price-table td.buy-color { color: #007bff; }
+        .price-table td.sell-color { color: #d32f2f; }
+        .price-up { color: #d32f2f; font-weight: bold; }
+        .price-down { color: #1976d2; font-weight: bold; }
+
+        .price-table tr:nth-child(even) td { background: #fafbfc; }
+        .price-archive-btn { margin: 5px 0 15px; background: #1e3a5f; font-size: 0.9rem; padding: 12px; width: 100%; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .price-archive-btn:hover { background: #16304f; }
+        .price-old-notice { background: #fff8e1; border: 1px solid #ffe08a; color: #8a6d00; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.85rem; font-weight: bold; text-align: center; }
+
         /* 방문자 수 */
         .visitor-bar { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e3e6ea; font-size: 0.8rem; color: #888; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
         .visitor-bar strong { color: #1e3a5f; }
@@ -424,30 +429,63 @@
 
     // ===== 주간 시세 데이터 =====
     const priceUnit = "만전";        // 가격 단위
+    const priceCategories = ["전체", "무기 방패", "갑옷 반지 보조", "캐쉬", "재료"];
+    let currentPriceCat = "전체";
 
-    // [1] 아이템 목록 (아이템을 새로 추가할 때만 수정)
-    // name: 아이템 이름 / short: 줄임말(없으면 "") / id: 옛바도구 번호(모르면 "") / img: 그림 파일명(없으면 "")
+    // [1] 아이템 목록 (cat 분류 추가 + 신규 아이템 반영, 천공투구 제외)
+    // name: 아이템 이름 / cat: 분류 / short: 줄임말(없으면 "") / id: 옛바도구 번호(모르면 "") / img: 그림 파일명(없으면 "")
     const priceItems = [
-        { name: "용왕의 반지(짝)",   short: "용반",     id: "4046", img: "" },
-        { name: "용왕의 투구",       short: "용투",     id: "19",   img: "" },
-        { name: "심판의낫",          short: "심낫",     id: "1130", img: "" },
-        { name: "정화의방패",        short: "정방",     id: "3005", img: "" },
-        { name: "괴력선창",          short: "괴력",     id: "1131", img: "" },
-        { name: "녹호박별도",        short: "녹별도",   id: "1145", img: "" },
-        { name: "녹호박팔찌(쌍)",    short: "녹팔",     id: "4060", img: "" },
-        { name: "진주반지(쌍)",      short: "진반",     id: "4045", img: "" },
-        { name: "타라의남(여)자옷",  short: "타라",     id: "2039", img: "" },
-        { name: "이가닌자의검",      short: "이가",     id: "1114", img: "" },
-        { name: "팔괘",              short: "",         id: "",     img: "" },
-        { name: "간괘",              short: "",         id: "",     img: "" },
-        { name: "수화룡의비늘",      short: "수화룡",   id: "",     img: "" },
-        { name: "외형슬롯이용권",    short: "외형",     id: "",     img: "" },
-        { name: "염색약",            short: "",         id: "",     img: "" },
-        { name: "방송쿠폰",          short: "방쿠",     id: "",     img: "" },
-        { name: "캐릭슬롯확장권",    short: "캐릭슬롯", id: "",     img: "" },
-        { name: "산신의정화",        short: "산신옷",   id: "2074", img: "" },
-        { name: "대마령봉",          short: "대마",     id: "1016", img: "" },
-        { name: "환두대도",          short: "환두",     id: "1014", img: "" }
+        // 무기 방패
+        { name: "용왕의 투구",       cat: "무기 방패", short: "용투",     id: "19",   img: "" },
+        { name: "심판의낫",          cat: "무기 방패", short: "심낫",     id: "1130", img: "" },
+        { name: "정화의방패",        cat: "무기 방패", short: "정방",     id: "3005", img: "" },
+        { name: "괴력선창",          cat: "무기 방패", short: "괴력",     id: "1131", img: "" },
+        { name: "녹호박별도",        cat: "무기 방패", short: "녹별도",   id: "1145", img: "" },
+        { name: "이가닌자의검",      cat: "무기 방패", short: "이가",     id: "1114", img: "" },
+        { name: "대마령봉",          cat: "무기 방패", short: "대마",     id: "1016", img: "" },
+        { name: "환두대도",          cat: "무기 방패", short: "환두",     id: "1014", img: "" },
+        { name: "저주의 단검",       cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "등대빛의 검",       cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "영웅의칼'염",       cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "영웅의칼'뇌",       cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "태양의막대'지",     cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "태양의막대'풍",     cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "천풍선",            cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "진'고균의 영검",    cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "용마제일검",        cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "용천제일검",        cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "용랑제일봉",        cat: "무기 방패", short: "",         id: "",     img: "" },
+        { name: "용겸제일봉",        cat: "무기 방패", short: "",         id: "",     img: "" },
+
+        // 갑옷 반지 보조
+        { name: "용왕의 반지(짝)",   cat: "갑옷 반지 보조", short: "용반",     id: "4046", img: "" },
+        { name: "녹호박팔찌(쌍)",    cat: "갑옷 반지 보조", short: "녹팔",     id: "4060", img: "" },
+        { name: "진주반지(쌍)",      cat: "갑옷 반지 보조", short: "진반",     id: "4045", img: "" },
+        { name: "타라의남(여)자옷",  cat: "갑옷 반지 보조", short: "타라",     id: "2039", img: "" },
+        { name: "산신의정화",        cat: "갑옷 반지 보조", short: "산신옷",   id: "2074", img: "" },
+        { name: "황혼의활복",        cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+        { name: "청해토벌장갑",      cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+        { name: "거북등팔찌",        cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+        { name: "보급관의반지",      cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+        { name: "황금호박팔찌(짝)",  cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+        { name: "뱃사람의부적",      cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+        { name: "용궁수호부",        cat: "갑옷 반지 보조", short: "",         id: "",     img: "" },
+
+        // 캐쉬
+        { name: "외형슬롯이용권",    cat: "캐쉬", short: "외형",     id: "",     img: "" },
+        { name: "염색약",            cat: "캐쉬", short: "",         id: "",     img: "" },
+        { name: "방송쿠폰",          cat: "캐쉬", short: "방쿠",     id: "",     img: "" },
+        { name: "캐릭슬롯확장권",    cat: "캐쉬", short: "캐릭슬롯", id: "",     img: "" },
+
+        // 재료
+        { name: "팔괘",              cat: "재료", short: "",         id: "",     img: "" },
+        { name: "간괘",              cat: "재료", short: "",         id: "",     img: "" },
+        { name: "수화룡의비늘",      cat: "재료", short: "수화룡",   id: "",     img: "" },
+        { name: "바다거북의알",      cat: "재료", short: "",         id: "",     img: "" },
+        { name: "해골왕의뼈",        cat: "재료", short: "",         id: "",     img: "" },
+        { name: "불의수정",          cat: "재료", short: "",         id: "",     img: "" },
+        { name: "어금니 세트",       cat: "재료", short: "",         id: "",     img: "" },
+        { name: "유성지의 보패",     cat: "재료", short: "",         id: "",     img: "" }
     ];
 
     // [2] 주별 시세 (매주 여기만 수정)
@@ -455,30 +493,53 @@
     // ★ 맨 위에 있는 주가 "최신 시세", 나머지는 자동으로 "지난 시세"로 이동
     // 형식: "아이템 이름": [삽니다(최소가), 팝니다(최대가)]   ※ 이름은 위 목록과 똑같이
     const priceHistory = [
-        
-          { date: "12/13", prices: {
-            "용왕의 반지(짝)":  [50, 65],
-            "용왕의 투구":      [40, 50],
-            "심판의낫":         [1400, 1500],
-            "정화의방패":       [430, 480],
-            "괴력선창":         [230, 250],
-            "녹호박별도":       [30, 35],
-            "녹호박팔찌(쌍)":   [2, 3],
-            "진주반지(쌍)":     [5, 7],
-            "타라의남(여)자옷": [5, 7],
-            "이가닌자의검":     [3, 4],
-            "팔괘":             [17, 20],
-            "간괘":             [3, 4],
-            "수화룡의비늘":     [25, 30],
-            "외형슬롯이용권":   [150, 170],
-            "염색약":           [20, 22],
-            "방송쿠폰":         [2, 2.5],
-            "캐릭슬롯확장권":   [22, 28],
-            "산신의정화":       [20, 25],
-            "대마령봉":         [0.8, 1],
-            "환두대도":         [2, 4]
+        { date: "12/13", prices: {
+            "용왕의 반지(짝)":   [50, 65],
+            "용왕의 투구":       [40, 50],
+            "심판의낫":          [1400, 1500],
+            "정화의방패":        [430, 480],
+            "괴력선창":          [230, 250],
+            "녹호박별도":        [30, 35],
+            "녹호박팔찌(쌍)":    [2, 3],
+            "진주반지(쌍)":      [5, 7],
+            "타라의남(여)자옷":  [5, 7],
+            "이가닌자의검":      [3, 4],
+            "팔괘":              [17, 20],
+            "간괘":              [3, 4],
+            "수화룡의비늘":      [25, 30],
+            "외형슬롯이용권":    [150, 170],
+            "염색약":            [20, 22],
+            "방송쿠폰":          [2, 2.5],
+            "캐릭슬롯확장권":    [22, 28],
+            "산신의정화":        [20, 25],
+            "대마령봉":          [0.8, 1],
+            "환두대도":          [2, 4],
+            "저주의 단검":       [3.5, 5],
+            "등대빛의 검":       [13, 15],
+            "영웅의칼'염":       [35, 45],
+            "영웅의칼'뇌":       [35, 45],
+            "태양의막대'지":     [30, 35],
+            "태양의막대'풍":     [60, 70],
+            "천풍선":            [170, 200],
+            "진'고균의 영검":    [80, 100],
+            "용마제일검":        [550, 600],
+            "용천제일검":        [1200, 1300],
+            "용랑제일봉":        [2200, 2300],
+            "용겸제일봉":        [1600, 1600],
+            "황혼의활복":        [120, 130],
+            "청해토벌장갑":      [15, 18],
+            "거북등팔찌":        [10, 15],
+            "보급관의반지":      [10, 15],
+            "황금호박팔찌(짝)":  [350, 400],
+            "뱃사람의부적":      [7, 8],
+            "용궁수호부":        [8, 10],
+            "바다거북의알":      [5, 8],
+            "해골왕의뼈":        [2350, 2500],
+            "불의수정":          [22, 25],
+            "어금니 세트":       [450, 500],
+            "유성지의 보패":      [85, 90]
         }},
-          { date: "10/25", prices: {
+        { date: "10/25", prices: {
             "용왕의 반지(짝)":  [55, 60],
             "용왕의 투구":      [40, 45],
             "심판의낫":         [830, 890],
@@ -500,7 +561,7 @@
             "대마령봉":         [0.5, 1],
             "환두대도":         [2, 3]
         }},
-          { date: "10/13", prices: {
+        { date: "10/13", prices: {
             "용왕의 반지(짝)":  [55, 65],
             "용왕의 투구":      [40, 50],
             "심판의낫":         [700, 750],
@@ -522,7 +583,7 @@
             "대마령봉":         [0.3, 0.5],
             "환두대도":         [1, 4]
         }},
-         { date: "10/6", prices: {
+        { date: "10/6", prices: {
             "용왕의 반지(짝)":  [60, 65],
             "용왕의 투구":      [40, 50],
             "심판의낫":         [750, 800],
@@ -568,79 +629,98 @@
         }}
     ];
 
-    // ===== 시세표 자동 생성 (수정할 필요 없음) =====
-  // 지난주 대비 변동 표시 (▲ 오름 / ▼ 내림)
-function priceDiff(now, before) {
-    if (before === undefined || now === before) return "";
-    const diff = Math.round((now - before) * 10) / 10;
-    return diff > 0
-        ? `<span class="price-up">▲${diff}</span>`
-        : `<span class="price-down">▼${Math.abs(diff)}</span>`;
-}
+    // ===== 시세표 자동 생성 =====
+    // 지난주 대비 변동 표시 (▲ 오름 / ▼ 내림)
+    function priceDiff(now, before) {
+        if (before === undefined || now === before) return "";
+        const diff = Math.round((now - before) * 10) / 10;
+        return diff > 0
+            ? `<span class="price-up">▲${diff}</span>`
+            : `<span class="price-down">▼${Math.abs(diff)}</span>`;
+    }
 
-// 시세표 생성 (5개 컬럼으로 나눠서 가격/증감 정렬)
-function buildPriceHtml(weekIndex = 0) {
-    const week = priceHistory[weekIndex];
-    const prevWeek = priceHistory[weekIndex + 1];
-    let rows = "";
-    
-    priceItems.forEach(item => {
-        const p = week.prices[item.name];
-        if (!p) return;
-        
-        const before = prevWeek ? prevWeek.prices[item.name] : null;
-        const img = item.img ? `<img src="${item.img}" alt="" class="price-icon">` : "";
-        const short = item.short ? `<span class="price-short">${item.short}</span>` : "";
-        const name = item.id
-            ? `<a href="https://oldbaramtools.com/item/${item.id}" target="_blank" rel="noopener" class="price-link" title="옛바도구에서 보기">${item.name}</a>`
-            : item.name;
+    function setPriceCategory(cat, weekIndex = 0) {
+        currentPriceCat = cat;
+        const resultBox = contentEl.querySelector('.result');
+        if (resultBox) {
+            resultBox.innerHTML = buildPriceHtml(weekIndex);
+        }
+    }
 
-        const buyDiff = before ? priceDiff(p[0], before[0]) : "";
-        const sellDiff = before ? priceDiff(p[1], before[1]) : "";
+    // 시세표 생성 (5개 컬럼으로 나눠서 가격/증감 정렬 + 분류 필터)
+    function buildPriceHtml(weekIndex = 0) {
+        const week = priceHistory[weekIndex];
+        const prevWeek = priceHistory[weekIndex + 1];
+        let rows = "";
 
-        rows += `<tr>
-            <td class="price-name">${img}${name}${short}</td>
-            <td class="price-num buy-color">${p[0]}</td>
-            <td class="price-diff">${buyDiff}</td>
-            <td class="price-num sell-color">${p[1]}</td>
-            <td class="price-diff">${sellDiff}</td>
-        </tr>`;
-    });
+        const filteredItems = priceItems.filter(item =>
+            currentPriceCat === "전체" || item.cat === currentPriceCat
+        );
 
-    const isLatest = weekIndex === 0;
-    const archiveBtn = (isLatest && priceHistory.length > 1)
-        ? `<button class="price-archive-btn" onclick="showPriceArchive()">📅 지난 시세 보기</button>`
-        : "";
-    const oldNotice = isLatest ? "" : `<div class="price-old-notice">📁 지난 시세입니다. 최신 시세는 ${priceHistory[0].date} 기준을 확인하세요.</div>`;
+        filteredItems.forEach(item => {
+            const p = week.prices[item.name];
+            if (!p) return;
 
-    return `
-        <div class="price-warning">⚠️ 실제 시세와 다를 수 있으니 거래 시 항상 주의 바랍니다.</div>
-        ${oldNotice}
-        <h3>[주간 시세] ${week.date} 기준</h3>
-        <table class="stat-table price-table">
-            <thead>
-                <tr>
-                    <th>아이템</th>
-                    <th colspan="2">삽니다<br><small>(최소가)</small></th>
-                    <th colspan="2">팝니다<br><small>(최대가)</small></th>
-                </tr>
-            </thead>
-            <tbody>
-                ${rows}
-            </tbody>
-        </table>
-        ${archiveBtn}
-        <div class='tip-box'>
-            <strong>📌 안내</strong><br>
-            ※ 단위: ${priceUnit}<br>
-            ※ 옛날바람 디스코드 삽니다/팝니다 채널 기준으로 정리한 <strong>참고용 시세</strong>입니다.<br>
-            ※ 반지류에서 짝은 1개, 쌍은 2개를 뜻합니다.<br>
-            ※ ▲▼ 표시는 전주 대비 변동입니다.<br>
-            ※ 파란 밑줄 아이템 이름을 누르면 옛바도구 상세 페이지가 새 창으로 열립니다.<br>
-            ※ 매주 갱신 예정
-        </div>
-    `;
-}
+            const before = prevWeek ? prevWeek.prices[item.name] : null;
+            const img = item.img ? `<img src="${item.img}" alt="" class="price-icon">` : "";
+            const short = item.short ? `<span class="price-short">${item.short}</span>` : "";
+            const name = item.id
+                ? `<a href="https://oldbaramtools.com/item/${item.id}" target="_blank" rel="noopener" class="price-link" title="옛바도구에서 보기">${item.name}</a>`
+                : item.name;
+
+            const buyDiff = before ? priceDiff(p[0], before[0]) : "";
+            const sellDiff = before ? priceDiff(p[1], before[1]) : "";
+
+            rows += `<tr>
+                <td class="price-name">${img}${name}${short}</td>
+                <td class="price-num buy-color">${p[0]}</td>
+                <td class="price-diff">${buyDiff}</td>
+                <td class="price-num sell-color">${p[1]}</td>
+                <td class="price-diff">${sellDiff}</td>
+            </tr>`;
+        });
+
+        const isLatest = weekIndex === 0;
+        const archiveBtn = (isLatest && priceHistory.length > 1)
+            ? `<button class="price-archive-btn" onclick="showPriceArchive()">📅 지난 시세 보기</button>`
+            : "";
+        const oldNotice = isLatest ? "" : `<div class="price-old-notice">📁 지난 시세입니다. 최신 시세는 ${priceHistory[0].date} 기준을 확인하세요.</div>`;
+
+        const catTabsHtml = `<div class="price-cat-tabs" role="tablist" aria-label="시세 분류">` +
+            priceCategories.map(cat =>
+                `<button type="button" class="price-cat-btn ${currentPriceCat === cat ? 'active' : ''}" onclick="setPriceCategory('${cat}', ${weekIndex})">${cat}</button>`
+            ).join("") +
+            `</div>`;
+
+        return `
+            <div class="price-warning">⚠️ 실제 시세와 다를 수 있으니 거래 시 항상 주의 바랍니다.</div>
+            ${oldNotice}
+            <h3>[주간 시세] ${week.date} 기준 (${currentPriceCat})</h3>
+            ${catTabsHtml}
+            <table class="stat-table price-table">
+                <thead>
+                    <tr>
+                        <th>아이템</th>
+                        <th colspan="2">삽니다<br><small>(최소가)</small></th>
+                        <th colspan="2">팝니다<br><small>(최대가)</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+            ${archiveBtn}
+            <div class='tip-box'>
+                <strong>📌 안내</strong><br>
+                ※ 단위: ${priceUnit}<br>
+                ※ 옛날바람 디스코드 삽니다/팝니다 채널 기준으로 정리한 <strong>참고용 시세</strong>입니다.<br>
+                ※ 반지류에서 짝은 1개, 쌍은 2개를 뜻합니다.<br>
+                ※ ▲▼ 표시는 전주 대비 변동입니다.<br>
+                ※ 파란 밑줄 아이템 이름을 누르면 옛바도구 상세 페이지가 새 창으로 열립니다.<br>
+                ※ 매주 갱신 예정
+            </div>
+        `;
+    }
 
     // "지난 시세 보기" 화면 (주 목록 → 누르면 그 주 시세표)
     function showPriceArchive() {
